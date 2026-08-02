@@ -47,6 +47,25 @@
         .alert-danger { background-color: #fef2f2; border: 1px solid #fca5a5; color: #991b1b; }
         .alert-warning { background-color: #fffbeb; border: 1px solid #fde68a; color: #92400e; }
 
+        /* 定保備忘錄專屬暗色主題樣式 */
+        .memo-card-dark { background-color: #111827; border: 1px solid #1e293b; border-radius: 6px; padding: 12px; font-size: 11.5px; color: #f8fafc; margin-bottom: 10px; }
+        .memo-header-title { font-size: 13px; font-weight: 700; color: #38bdf8; display: flex; align-items: center; gap: 6px; }
+        .memo-sub-alert { font-size: 11px; color: #fbbf24; margin-top: 4px; margin-bottom: 10px; font-weight: bold; border-bottom: 1px solid #1e293b; padding-bottom: 6px; }
+        .memo-block { background-color: #1e293b; border: 1px solid #334155; border-radius: 6px; padding: 10px; margin-bottom: 8px; }
+        .memo-block-title { font-size: 12px; font-weight: 700; color: #fb923c; margin-bottom: 6px; border-left: 3px solid #fb923c; padding-left: 6px; }
+        .memo-item-row { display: flex; align-items: center; gap: 6px; margin-bottom: 5px; font-size: 11.5px; flex-wrap: wrap; }
+        
+        /* 可點擊複製按鈕元件樣式 */
+        .code-btn { background-color: #dc2626; color: #ffffff; font-weight: bold; padding: 2px 6px; border-radius: 4px; font-size: 11px; font-family: monospace; border: none; cursor: pointer; transition: background 0.2s; }
+        .code-btn:hover { background-color: #ef4444; }
+        .copy-txt-btn { background: #0f172a; color: #f1f5f9; border: 1px solid #334155; padding: 2px 8px; border-radius: 4px; font-size: 11.5px; cursor: pointer; transition: all 0.2s; font-weight: 500; }
+        .copy-txt-btn:hover { border-color: #38bdf8; color: #38bdf8; background: #1e293b; }
+        
+        .price-text { color: #4ade80; font-weight: bold; font-size: 11px; margin-left: auto; }
+        .memo-spec-note { background-color: #0f172a; border: 1px solid #1e293b; color: #94a3b8; font-size: 10.5px; padding: 4px 8px; border-radius: 4px; margin-top: 2px; margin-bottom: 6px; }
+        .memo-spec-note strong { color: #f87171; }
+        .memo-required-text { color: #fdba74; font-size: 11px; line-height: 1.4; margin-top: 4px; font-family: sans-serif; }
+
         /* PDI / 保固 卡片視覺化排版樣式 */
         .pdi-card { border-radius: 6px; padding: 10px 12px; margin-bottom: 8px; font-size: 11.5px; line-height: 1.5; color: #334155; border: 1px solid #e2e8f0; }
         .pdi-card-tag { display: inline-block; color: white; font-size: 10px; font-weight: bold; padding: 2px 6px; border-radius: 4px; margin-right: 6px; vertical-align: middle; }
@@ -163,7 +182,7 @@
         .cred-btn-mini-copy { background: #334155; border: none; color: #cbd5e1; font-size: 11px; padding: 2px 8px; border-radius: 4px; cursor: pointer; margin-left: 6px; }
         .cred-btn-mini-copy:hover { background: #475569; color: #f8fafc; }
         
-        .cred-toast { display: none; position: absolute; background: #10b981; color: white; padding: 6px 16px; border-radius: 20px; font-size: 12px; font-weight: 700; top: 20px; left: 50%; transform: translateX(-50%); box-shadow: 0 4px 6px rgba(0,0,0,0.1); pointer-events: none; z-index: 10001; }
+        .cred-toast { display: none; position: fixed; background: #0f172a; color: #38bdf8; border: 1px solid #38bdf8; padding: 8px 18px; border-radius: 20px; font-size: 12.5px; font-weight: 700; top: 20px; left: 50%; transform: translateX(-50%); box-shadow: 0 4px 12px rgba(0,0,0,0.3); pointer-events: none; z-index: 10001; }
     </style>
 </head>
 <body>
@@ -187,6 +206,69 @@
                     <div id="alert-pdi" class="alert-bar alert-danger" style="display:none; background-color: #fff5f5; border: 1.5px solid #fca5a5; color: #b91c1c;">🔥 <strong>CRITICAL 審查原則：</strong>凡發貨驗收單註記「原車問題」＋新凱「新問題」之訂單，必須立即列為最高優先處理！</div>
                     <div id="alert-custom1" class="alert-bar alert-info" style="display:none;"><strong>🔹 衍生追加項目：</strong>請落實客訴與現場報價與追蹤流程。</div>
                     <div id="alert-custom2" class="alert-bar alert-warning" style="display:none;"><strong>🔹 廠外特定整備：</strong>委外加工與配件裝潢進度追蹤卡控。</div>
+                </div>
+
+                <!-- 標準定期保養專屬左欄 SA 標準服務與定價備忘錄面板 -->
+                <div id="service-memo-div">
+                    <div class="memo-card-dark">
+                        <div class="memo-header-title">📌 SA 標準服務與定價備忘錄</div>
+                        <div class="memo-sub-alert">⚠️ 點擊代碼或名稱即可直接複製內容</div>
+
+                        <div class="memo-block">
+                            <div class="memo-block-title">1. 引擎與空調系統保養</div>
+                            <div class="memo-item-row">
+                                <button class="code-btn" onclick="copyCredText('10005A')">10005A</button>
+                                <button class="copy-txt-btn" onclick="copyCredText('機油油道清洗')">機油油道清洗</button>
+                                <span class="price-text">$2,800</span>
+                            </div>
+                            <div class="memo-item-row">
+                                <button class="code-btn" onclick="copyCredText('10006A')">10006A</button>
+                                <button class="copy-txt-btn" onclick="copyCredText('冷氣管路清洗')">冷氣管路清洗</button>
+                                <span class="price-text">$3,500</span>
+                            </div>
+                            <div class="memo-spec-note">規格限制：<strong>限定 R134A</strong>；建議搭配冷氣維修。</div>
+                            <div class="memo-item-row">
+                                <button class="code-btn" onclick="copyCredText('10007A')">10007A</button>
+                                <button class="copy-txt-btn" onclick="copyCredText('引擎氫氧除碳')">引擎氫氧除碳</button>
+                                <span class="price-text">$1,500</span>
+                            </div>
+                            <div class="memo-item-row">
+                                <button class="code-btn" onclick="copyCredText('9996')">9996</button>
+                                <button class="copy-txt-btn" onclick="copyCredText('鈑金')">鈑金</button>
+                            </div>
+                            <div class="memo-item-row">
+                                <button class="code-btn" onclick="copyCredText('9997')">9997</button>
+                                <button class="copy-txt-btn" onclick="copyCredText('烤漆')">烤漆</button>
+                            </div>
+                        </div>
+
+                        <div class="memo-block">
+                            <div class="memo-block-title">2. 安裝及系統</div>
+                            <div class="memo-item-row">
+                                <button class="code-btn" onclick="copyCredText('10008A')">10008A</button>
+                                <button class="copy-txt-btn" onclick="copyCredText('行車紀錄器安裝')">行車紀錄器安裝</button>
+                                <span class="price-text">$1,000</span>
+                            </div>
+                            <div class="memo-spec-note">帳務備註：<strong>零服內轉</strong></div>
+                            <div class="memo-item-row">
+                                <button class="code-btn" onclick="copyCredText('10009A')">10009A</button>
+                                <button class="copy-txt-btn" onclick="copyCredText('圖資更新')">圖資更新</button>
+                            </div>
+                        </div>
+
+                        <div class="memo-block">
+                            <div class="memo-block-title">3. 費用與調漆項目</div>
+                            <div class="memo-item-row">
+                                <button class="code-btn" onclick="copyCredText('70000A')">70000A</button>
+                                <button class="copy-txt-btn" onclick="copyCredText('調漆費')">調漆費</button>
+                            </div>
+                        </div>
+
+                        <div class="memo-block" style="margin-bottom: 0;">
+                            <div class="memo-block-title">4. 系統特殊規範</div>
+                            <div class="memo-required-text">工單務必備註：<br>「原廠後視鏡已隨車交還業務/車主」</div>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- 新車 / 漆面出保固專屬左欄 SOP 技術規範指南面板 -->
@@ -784,7 +866,7 @@
         </div>
     </div>
     
-    <div class="cred-toast" id="credToast">✓ 已複製到剪貼簿</div>
+    <div class="cred-toast" id="credToast">✓ 已複製</div>
 
     <script>
         let activeMode = 'service';
@@ -820,9 +902,11 @@
         function openCredModal() { document.getElementById('credModal').style.display = 'flex'; }
         function closeCredModal() { document.getElementById('credModal').style.display = 'none'; }
         function closeCredModalOnOverlay(e) { if(e.target.id === 'credModal') closeCredModal(); }
+        
         function copyCredText(text) {
             navigator.clipboard.writeText(text).then(() => {
                 const toast = document.getElementById('credToast');
+                toast.innerText = `✓ 已複製：${text}`;
                 toast.style.display = 'block';
                 setTimeout(() => { toast.style.display = 'none'; }, 1500);
             });
@@ -893,6 +977,8 @@
             document.getElementById('alert-pdi').style.display = (mode === 'pdi') ? 'block' : 'none';
             document.getElementById('alert-custom1').style.display = (mode === 'custom1') ? 'block' : 'none';
             document.getElementById('alert-custom2').style.display = (mode === 'custom2') ? 'block' : 'none';
+            
+            document.getElementById('service-memo-div').style.display = (mode === 'service') ? 'block' : 'none';
             
             document.getElementById('script-towing-div').style.display = (mode === 'major') ? 'block' : 'none';
             document.getElementById('guide-towing-div').style.display = (mode === 'major') ? 'block' : 'none';

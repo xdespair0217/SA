@@ -556,11 +556,11 @@
     .file-link-btn {
       display: inline-flex;
       align-items: center;
-      gap: 2px;
-      font-size: 10px;
+      gap: 4px;
+      font-size: 12.5px;
       font-weight: 700;
       margin-top: 3px;
-      padding: 1px 6px;
+      padding: 3px 9px;
       background: #e8f0fe;
       color: #0d47a1;
       border: 1px solid #1976d2;
@@ -1288,25 +1288,25 @@
     }
     .sa-col {
       background: #fff;
-      padding: 8px;
+      padding: 9px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 7px;
-      font-size: 12px;
+      gap: 8px;
+      font-size: 12.5px;
     }
     .sa-modes {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
+      gap: 5px;
       margin-bottom: 6px;
       flex-shrink: 0;
     }
     .sa-mode-btn {
       font-family: inherit;
-      font-size: 11px;
+      font-size: 12.5px;
       font-weight: bold;
-      padding: 4px 4px;
+      padding: 5px 6px;
       background: var(--win-gray);
       border-top: 2px solid #fff;
       border-left: 2px solid #fff;
@@ -1326,24 +1326,24 @@
     .sa-box {
       border: 1px solid #bdbdbd;
       background: #fafafa;
-      padding: 7px 8px;
+      padding: 8px 9px;
     }
     .sa-box-title {
       font-weight: bold;
-      font-size: 11.5px;
+      font-size: 13px;
       color: #000080;
-      margin-bottom: 5px;
+      margin-bottom: 6px;
       border-bottom: 1px dotted #ccc;
-      padding-bottom: 2px;
+      padding-bottom: 3px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 4px;
+      gap: 6px;
     }
     .sa-alert {
-      padding: 6px 8px;
-      font-size: 11.5px;
-      line-height: 1.4;
+      padding: 7px 9px;
+      font-size: 12.5px;
+      line-height: 1.45;
       border: 1px solid #90caf9;
       background: #e3f2fd;
       color: #0d47a1;
@@ -1353,23 +1353,23 @@
     .sa-chk-item {
       display: flex;
       align-items: flex-start;
-      gap: 5px;
-      padding: 4px 5px;
-      margin-bottom: 3px;
+      gap: 6px;
+      padding: 5px 6px;
+      margin-bottom: 4px;
       background: #fff;
       border: 1px solid #e0e0e0;
       cursor: pointer;
-      font-size: 11.5px;
-      line-height: 1.35;
+      font-size: 12.5px;
+      line-height: 1.4;
     }
     .sa-chk-item.checked { background: #e8f5e9; border-color: #66bb6a; }
     .sa-line-preview {
       flex: 1;
       background: #dcedc8;
       border: 1px inset #888;
-      padding: 8px;
-      font-size: 12px;
-      line-height: 1.5;
+      padding: 9px;
+      font-size: 12.5px;
+      line-height: 1.55;
       white-space: pre-wrap;
       word-break: break-word;
       overflow-y: auto;
@@ -1378,8 +1378,8 @@
       user-select: text;
     }
     .sa-tag-btn {
-      font-size: 11px;
-      padding: 2px 7px;
+      font-size: 12.5px;
+      padding: 4px 10px;
       background: #f0f0f0;
       border: 1px solid #888;
       cursor: pointer;
@@ -1390,15 +1390,16 @@
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      padding: 4px 6px;
+      padding: 5px 6px;
       border-bottom: 1px dotted #ccc;
-      font-size: 12px;
+      font-size: 12.5px;
     }
     .sa-copy-row:hover { background: #eef4ff; }
     .sa-code-chip {
       font-family: ui-monospace, Consolas, monospace;
+      font-size: 12.5px;
       font-weight: bold;
-      padding: 1px 6px;
+      padding: 2px 8px;
       background: #e3f2fd;
       border: 1px solid #1976d2;
       color: #0d47a1;
@@ -3807,7 +3808,8 @@
           { code: '9996',   name: '鈑金', price: '' },
           { code: '9997',   name: '烤漆', price: '' }
         ]},
-        { group: '2. 安裝及系統', rows: [
+        { group: '2. 安裝、系統與新車 PDI', rows: [
+          { code: 'UPDI0002', name: '新車交車前檢查', price: '', note: '工資代碼（PDI 新車整備）' },
           { code: '10008A', name: '行車紀錄器安裝', price: '$1,000', note: '帳務備註：零服內轉' },
           { code: '10009A', name: '圖資更新', price: '' }
         ]},
@@ -3861,48 +3863,65 @@
       });
     }
 
-    /* 2. 技術網站與電瓶代號 */
+    /* 2. 技術網站與電瓶代號（四品牌完整版，一鍵複製） */
     function openSaCredWindow() {
       const wrap = document.createElement('div');
-      wrap.style.cssText = 'display:flex;flex-direction:column;height:100%;overflow-y:auto;background:#0f172a;padding:10px;gap:6px;color:#e2e8f0;font-size:12px;';
+      wrap.style.cssText = 'display:flex;flex-direction:column;height:100%;overflow-y:auto;background:#0f172a;padding:10px;gap:8px;color:#e2e8f0;font-size:12px;';
       wrap.className = 'bevel-in';
       wrap.innerHTML = `
-        <div style="font-weight:bold;color:#38bdf8;margin-bottom:2px;">💻 【技術網站 / 診斷電腦 帳號密碼】（點擊數值直接複製）</div>
-        <div class="sa-cred-card">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
-            <b>🦁 P 品牌 (Peugeot)</b>
-            <a href="https://servicebox.peugeot.com/" target="_blank" rel="noopener noreferrer" class="file-link-btn">↗ ServiceBox</a>
-          </div>
-          <div style="display:flex;gap:8px;align-items:center;margin-bottom:4px;">帳號：<span class="sa-cred-val" data-copy="do01123">do01123</span></div>
-          <div style="display:flex;gap:8px;align-items:center;">密碼：<span class="sa-cred-val" data-copy="plmokn22">plmokn22</span></div>
+        <div style="font-weight:bold;color:#fbbf24;">🔋 【四品牌內湖／南港 經銷商與電瓶代碼速查】（點數值即複製）</div>
+        <div class="sa-cred-card" style="background:#0f1c3f;border-color:#1d3573;display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+          <div>🦁 Peugeot：<span class="sa-cred-val" data-copy="PTW018U">PTW018U</span></div>
+          <div>⚡ Citroën：<span class="sa-cred-val" data-copy="CTW014T">CTW014T</span></div>
+          <div>🚙 Jeep 代碼：<span class="sa-cred-val" data-copy="53539">53539</span></div>
+          <div>🚙 Jeep 電瓶：內湖 <span class="sa-cred-val" data-copy="JTW00QO">JTW00QO</span> ／ 南港 <span class="sa-cred-val" data-copy="53979">53979</span></div>
+          <div>🍀 Alfa 代碼：<span class="sa-cred-val" data-copy="53539">53539</span></div>
+          <div>🍀 Alfa 電瓶：<span class="sa-cred-val" data-copy="ATW00RO">ATW00RO</span> ／ <span class="sa-cred-val" data-copy="I482026">I482026</span></div>
         </div>
-        <div class="sa-cred-card">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
-            <b>🐍 C 品牌 (Citroën)</b>
-            <a href="https://networkservice.citroen.com/" target="_blank" rel="noopener noreferrer" class="file-link-btn">↗ Citroen 網站</a>
+
+        <div style="font-weight:bold;color:#38bdf8;">💻 【四品牌技術網站與現場帳密】（點擊數值直接複製）</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div class="sa-cred-card" style="margin:0;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <b>🦁 Peugeot (寶獅)</b>
+              <a href="https://servicebox.peugeot.com/" target="_blank" rel="noopener noreferrer" class="file-link-btn">↗ ServiceBox</a>
+            </div>
+            <div style="margin-bottom:4px;">ServiceBox：<span class="sa-cred-val" data-copy="do01123">do01123</span> / <span class="sa-cred-val" data-copy="plmokn22">plmokn22</span></div>
+            <div style="margin-bottom:4px;">技師長：<span class="sa-cred-val" data-copy="dq63659">dq63659</span> / <span class="sa-cred-val" data-copy="plmokn33">plmokn33</span> <span style="color:#fbbf24;font-size:10px;">(最新)</span></div>
+            <div>零件主管：<span class="sa-cred-val" data-copy="dq63662">dq63662</span> / <span class="sa-cred-val" data-copy="plmokn88">plmokn88</span></div>
           </div>
-          <div style="display:flex;gap:8px;align-items:center;margin-bottom:4px;">帳號：<span class="sa-cred-val" data-copy="do01119">do01119</span></div>
-          <div style="display:flex;gap:8px;align-items:center;">密碼：<span class="sa-cred-val" data-copy="plmokn22">plmokn22</span></div>
+
+          <div class="sa-cred-card" style="margin:0;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <b>⚡ Citroën (雪鐵龍)</b>
+              <a href="https://networkservice.citroen.com/" target="_blank" rel="noopener noreferrer" class="file-link-btn">↗ NetworkService</a>
+            </div>
+            <div style="margin-bottom:4px;">一般帳密：<span class="sa-cred-val" data-copy="do01119">do01119</span> / <span class="sa-cred-val" data-copy="plmokn22">plmokn22</span></div>
+            <div style="margin-bottom:4px;">技師長：<span class="sa-cred-val" data-copy="dq63653">dq63653</span> / <span class="sa-cred-val" data-copy="plmokn00">plmokn00</span> <span style="color:#fbbf24;font-size:10px;">(最新)</span></div>
+            <div>零件主管：<span class="sa-cred-val" data-copy="dq63655">dq63655</span> / <span class="sa-cred-val" data-copy="plmokn88">plmokn88</span></div>
+          </div>
+
+          <div class="sa-cred-card" style="margin:0;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <b>🚙 JEEP (DealerCONNECT)</b>
+              <a href="https://dealerconnect.chrysler.com/" target="_blank" rel="noopener noreferrer" class="file-link-btn">↗ DealerCONNECT</a>
+            </div>
+            <div style="margin-bottom:4px;">技師長帳號：<span class="sa-cred-val" data-copy="S23144X">S23144X</span></div>
+            <div style="margin-bottom:4px;">技師長密碼：<span class="sa-cred-val" data-copy="33#$erER">33#$erER</span></div>
+            <div style="font-size:10.5px;color:#94a3b8;">更新日：2026/07/14｜代碼：53539</div>
+          </div>
+
+          <div class="sa-cred-card" style="margin:0;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <b>🍀 Alfa Romeo / Stellantis</b>
+              <a href="https://isolve.mpsa.com/" target="_blank" rel="noopener noreferrer" class="file-link-btn">↗ ISOLVE</a>
+            </div>
+            <div style="margin-bottom:4px;">技師長帳號：<span class="sa-cred-val" data-copy="TW-I482000.D037">TW-I482000.D037</span></div>
+            <div style="margin-bottom:4px;">技師長密碼：<span class="sa-cred-val" data-copy="AAA.aaa22">AAA.aaa22</span></div>
+            <div style="font-size:10.5px;color:#94a3b8;">代碼：53539｜電瓶：ATW00RO / I482026</div>
+          </div>
         </div>
-        <div class="sa-cred-card">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
-            <b>🏎️ PC 雙品牌</b>
-            <a href="https://isolve.mpsa.com/" target="_blank" rel="noopener noreferrer" class="file-link-btn">↗ ISOLVE 系統</a>
-          </div>
-          <div style="display:flex;gap:8px;align-items:center;margin-bottom:4px;">帳號：<span class="sa-cred-val" data-copy="dq63659">dq63659</span></div>
-          <div style="display:flex;gap:8px;align-items:center;">密碼：<span class="sa-cred-val" data-copy="plmokn88">plmokn88</span></div>
-        </div>
-        <div style="font-weight:bold;color:#fbbf24;margin-top:4px;">🔋 【尚鵬內湖 AP/AC 診斷與電瓶儀器經銷商代碼】</div>
-        <div class="sa-cred-card" style="background:#0f1c3f;border-color:#1d3573;">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
-            <span>🦁 Peugeot (寶獅) 經銷商代碼：</span>
-            <span class="sa-cred-val" data-copy="PTW018U">PTW018U</span>
-          </div>
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <span>⚡ Citroën (雪鐵龍) 經銷商代碼：</span>
-            <span class="sa-cred-val" data-copy="CTW014T">CTW014T</span>
-          </div>
-        </div>
+        <div style="font-size:11px;color:#94a3b8;text-align:right;">※ 廠長專用高權限帳密已另存於「廠長工作臺」。</div>
       `;
       wrap.querySelectorAll('[data-copy]').forEach(el => {
         el.onclick = () => copySaText(el.dataset.copy);
@@ -3910,12 +3929,12 @@
 
       createWindow({
         id: 'sa-cred',
-        title: '🔐 技術網站帳密與電瓶經銷商代碼',
+        title: '🔐 四品牌技術網站帳密與電瓶代碼',
         icon: ICONS.computer,
-        width: 410,
-        height: 470,
-        left: 160,
-        top: 80,
+        width: 680,
+        height: 450,
+        left: 130,
+        top: 60,
         contentEl: wrap
       });
     }
@@ -4129,6 +4148,7 @@
               <a href="https://xdespair0217.github.io/whiteboard/index01.html" target="_blank" class="file-link-btn">📦 庫存管制</a>
               <a href="https://script.google.com/macros/s/AKfycbzhrVXWOsxlgsnoCrBZoZICpERA3SfRkUUZLlUOnKKxMcwrUzBSSfYTNBLRUJdWk4O5qQ/exec" target="_blank" class="file-link-btn">🎨 漆面看板</a>
             </div>
+            <div class="sa-copy-row" style="margin-bottom:4px;"><span><span class="sa-code-chip" data-copy="UPDI0002">UPDI0002</span> <span style="cursor:pointer;font-weight:600;" data-copy="新車交車前檢查">新車交車前檢查</span></span><small style="color:#555;">工資</small></div>
             <div style="font-size:11px;line-height:1.45;">• 水險車先與 PGU＋三立托運確認；索賠車先取得事先授權，嚴禁未授權施工！</div>
           </div>`,
           checks: []
